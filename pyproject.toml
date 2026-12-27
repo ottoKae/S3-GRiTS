@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "s3-grits"
+version = "0.1.0rc1"
+description = "Traceable Sentinel-3 SLSTR land surface temperature time series on local grids"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=2", "scipy>=1.13", "netCDF4>=1.7", "requests>=2.32",
+  "zarr>=3.1,<4", "pyarrow>=17", "matplotlib>=3.9"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.12", "build>=1.2", "xarray>=2025.6"]
+
+[project.scripts]
+s3-grits = "s3_grits.cli:main"
+
+[project.urls]
+Repository = "https://github.com/ottoKae/S3-GRiTS"
+Issues = "https://github.com/ottoKae/S3-GRiTS/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["s3_grits"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/s3_grits", "/tests", "/docs", "/README*.md", "/SECURITY.md", "/DATA_ACCESS.md", "/LICENSE", "/pyproject.toml"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
