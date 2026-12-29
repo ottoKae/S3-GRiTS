@@ -29,7 +29,15 @@ Issues = "https://github.com/ottoKae/S3-GRiTS/issues"
 packages = ["s3_grits"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/s3_grits", "/tests", "/docs", "/README*.md", "/SECURITY.md", "/DATA_ACCESS.md", "/LICENSE", "/pyproject.toml"]
+include = [
+  "/s3_grits", "/tests", "/docs", "/README*.md", "/SECURITY.md", "/DATA_ACCESS.md",
+  "/LICENSE", "/pyproject.toml",
+  "/assets/wuhan-lst-2018-2026.png", "/assets/wuhan-lst-2018-2026.zh-CN.png",
+  "/assets/wuhan-lst-2018-2026-mobile.png", "/assets/wuhan-lst-2018-2026-mobile.zh-CN.png",
+  "/assets/logo.svg",
+  "/assets/swath-cube.svg", "/assets/swath-cube.zh-CN.svg",
+  "/assets/swath-cube-mobile.svg", "/assets/swath-cube-mobile.zh-CN.svg",
+]
 
 [tool.ruff]
 line-length = 100

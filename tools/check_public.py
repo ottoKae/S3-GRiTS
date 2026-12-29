@@ -5,6 +5,7 @@ import sys
 import tarfile
 import zipfile
 from email.parser import BytesHeaderParser
+from hashlib import sha256
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -12,17 +13,41 @@ PACKAGE = {
     f"s3_grits/{name}.py"
     for name in ["__init__", "cdse", "cli", "demo", "grid", "planetary", "query", "slstr", "store"]
 }
-DOCS = {f"docs/{name}.md" for name in ["cdse", "cube", "queries", "slstr", "validation"]}
+DOCS = {
+    f"docs/{name}.md"
+    for name in [
+        "cdse",
+        "cube",
+        "queries",
+        "slstr",
+        "usage",
+        "usage.zh-CN",
+        "validation",
+    ]
+}
 TESTS = {
     f"tests/test_{name}.py" for name in ["cdse", "cli", "planetary", "query", "slstr", "store"]
+}
+# Only reviewed PNGs may bypass the UTF-8 text check.
+FIGURES = {
+    "assets/wuhan-lst-2018-2026.png": "110fcbc165f0e80a2b351c563cbf304ad055cf591be46d477c7d3d2f072d4e8d",
+    "assets/wuhan-lst-2018-2026.zh-CN.png": "5e57ef6fa59d7446c7910e6ef6faad9747a5c0233b7f3578b61d18a2646ee99c",
+    "assets/wuhan-lst-2018-2026-mobile.png": "24b383d61f3b5184bb2e0ab3591151cd427248e0447ae92689528fbbf5c1024e",
+    "assets/wuhan-lst-2018-2026-mobile.zh-CN.png": "d70be7723a3192cda499edac285bd5e2399c7dfe2cc7deae6cb29c963fecc743",
 }
 SOURCE = (
     PACKAGE
     | DOCS
     | TESTS
+    | set(FIGURES)
     | {
         "README.md",
         "README.zh-CN.md",
+        "assets/logo.svg",
+        "assets/swath-cube.svg",
+        "assets/swath-cube.zh-CN.svg",
+        "assets/swath-cube-mobile.svg",
+        "assets/swath-cube-mobile.zh-CN.svg",
         "SECURITY.md",
         "DATA_ACCESS.md",
         "LICENSE",
@@ -63,9 +88,14 @@ def main(dist):
     check("Git", GIT, names)
     for name in names:
         path = ROOT / name
-        if path.is_symlink() or not path.is_file() or path.stat().st_size > 512 * 1024:
+        limit = 1024 * 1024 if name in FIGURES else 512 * 1024
+        if path.is_symlink() or not path.is_file() or path.stat().st_size > limit:
             raise SystemExit(f"Unexpected file type or size {name}")
-        path.read_text(encoding="utf-8")
+        if name in FIGURES:
+            if sha256(path.read_bytes()).hexdigest() != FIGURES[name]:
+                raise SystemExit(f"Unreviewed README figure {name}")
+        else:
+            path.read_text(encoding="utf-8")
     (wheel,) = dist.glob("*.whl")
     (archive,) = dist.glob("*.tar.gz")
     base = archive.name.removesuffix(".tar.gz")
@@ -79,6 +109,9 @@ def main(dist):
         check_license(
             src.extractfile(f"{base}/PKG-INFO").read(), src.extractfile(f"{base}/LICENSE").read()
         )
+        for name, expected in FIGURES.items():
+            if sha256(src.extractfile(f"{base}/{name}").read()).hexdigest() != expected:
+                raise SystemExit(f"Unexpected README figure in sdist {name}")
     metadata = {
         f"{base}.dist-info/{name}" for name in ("METADATA", "WHEEL", "entry_points.txt", "RECORD")
     }

@@ -21,7 +21,16 @@
 *.html
 *.htm
 *.png
+!/assets/wuhan-lst-2018-2026.png
+!/assets/wuhan-lst-2018-2026.zh-CN.png
+!/assets/wuhan-lst-2018-2026-mobile.png
+!/assets/wuhan-lst-2018-2026-mobile.zh-CN.png
 *.svg
+!/assets/logo.svg
+!/assets/swath-cube.svg
+!/assets/swath-cube.zh-CN.svg
+!/assets/swath-cube-mobile.svg
+!/assets/swath-cube-mobile.zh-CN.svg
 *.pdf
 *.zip
 *.part
