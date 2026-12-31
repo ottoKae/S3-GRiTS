@@ -4,10 +4,10 @@ build-backend = "hatchling.build"
 
 [project]
 name = "s3-grits"
-version = "0.1.0rc1"
+version = "0.1.0rc2"
 description = "Traceable Sentinel-3 SLSTR land surface temperature time series on local grids"
 readme = "README.md"
-license = "MIT"
+license = "LicenseRef-GRiTS-Noncommercial-1.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = [

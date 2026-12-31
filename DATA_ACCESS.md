@@ -31,6 +31,6 @@ Reuse the same plan and directory to resume. The tool checks reported byte range
 
 ## Attribution
 
-The [MIT License](LICENSE) covers the project's own software. Sentinel observations and derived data remain subject to the [Copernicus terms](https://dataspace.copernicus.eu/terms-and-conditions), [attribution guidance](https://documentation.dataspace.copernicus.eu/FAQ.html) and applicable [Microsoft service terms](https://planetarycomputer.microsoft.com/terms). When sharing a derived grid or plot, include the appropriate data year and processing description, e.g. “Contains modified Copernicus Sentinel data 2023”. Credit the access provider.
+The [GRiTS Noncommercial Software License 1.0](LICENSE) covers the project's own software. Sentinel observations and derived data remain subject to the [Copernicus terms](https://dataspace.copernicus.eu/terms-and-conditions), [attribution guidance](https://documentation.dataspace.copernicus.eu/FAQ.html) and applicable [Microsoft service terms](https://planetarycomputer.microsoft.com/terms). When sharing a derived grid or plot, include the appropriate data year and processing description, e.g. “Contains modified Copernicus Sentinel data 2023”. Credit the access provider.
 
-[MIT 许可](LICENSE)适用于项目自有代码。使用 Sentinel 观测和衍生数据时，遵循 Copernicus 数据条款及相应平台的服务条款。发布衍生网格或图件时，注明来源、获取平台、数据年份和处理步骤。
+[GRiTS 非商业软件许可 1.0](LICENSE)适用于项目自有代码。使用 Sentinel 观测和衍生数据时，遵循 Copernicus 数据条款及相应平台的服务条款。发布衍生网格或图件时，注明来源、获取平台、数据年份和处理步骤。

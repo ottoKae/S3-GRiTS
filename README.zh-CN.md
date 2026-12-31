@@ -7,7 +7,7 @@
 <p align="center">
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&amp;logoColor=white" alt="Python 3.11+"></a>
   <a href="#快速开始"><img src="https://img.shields.io/badge/CLI-s3--grits-FE7402" alt="s3-grits CLI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-27864B" alt="MIT 代码许可"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GRiTS%20NC%201.0-226476" alt="GRiTS 非商业软件许可 1.0"></a>
 </p>
 <p align="center">
   <a href="docs/slstr.md"><img src="https://img.shields.io/badge/Sentinel--3-SLSTR%20L2-042566" alt="Sentinel-3 SLSTR L2"></a>
@@ -142,7 +142,9 @@ for row in query(batch, bounds=box, phase="day"):
 
 ## 文档与引用
 
+**[GRiTS 非商业软件许可 1.0](LICENSE)**　自有代码从本版（`0.1.0rc2`）起免费用于非商业科研、教学和个人项目。**禁止商用及有偿交付**，包括高校承接的有偿委托项目、企业内部商业运营和收费 API。旧版及第三方材料保留原有条款。
+
 [操作指南](docs/usage.zh-CN.md) · [查询字段](docs/queries.md) · [问题反馈](https://github.com/ottoKae/S3-GRiTS/issues)<br>
 [观测字段与质控](docs/slstr.md) · [验收与开发](docs/validation.md) · [安全说明](SECURITY.md) · [数据获取与署名](DATA_ACCESS.md#attribution)
 
-S3-GRiTS 自有代码采用 [MIT 许可](LICENSE)。使用 Sentinel 观测和衍生图件时，请遵循 [Copernicus 数据条款](DATA_ACCESS.md#attribution)，注明数据年份、获取平台和处理方法。
+使用 Sentinel 观测和衍生图件时，请遵循 [Copernicus 数据条款](DATA_ACCESS.md#attribution)，注明数据年份、获取平台和处理方法。
