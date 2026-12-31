@@ -20,7 +20,7 @@
 
 ---
 
-🌡️ **[S3-GRiTS](https://github.com/ottoKae/S3-GRiTS)** 按卫星过境记录地表温度，属于 [GRiTS Data Cubes](https://github.com/ottoKae/GRiTS-Resolver/blob/main/README.zh-CN.md) 系列。<br>
+🌡️ **[S3-GRiTS](https://github.com/ottoKae/S3-GRiTS)** 按卫星过境记录地表温度，属于 [GRiTS Data Cubes](https://github.com/ottoKae/GRiTS_Data_Cubes_Agent/blob/main/README.zh-CN.md) 系列。<br>
 🌍 从 Microsoft Planetary Computer 匿名取件，或用 [CDSE](DATA_ACCESS.md) 账户下载整包。<br>
 📦 用 Parquet 保留原生条带像元，用 Zarr v3 保存固定格网和质量标志。<br>
 📈 提取单格或区域时序，核对合格格数，回查源像元。
