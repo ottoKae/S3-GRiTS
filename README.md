@@ -20,7 +20,7 @@
 
 ---
 
-🌡️ **[S3-GRiTS](https://github.com/ottoKae/S3-GRiTS)** tracks land surface temperature by pass in [GRiTS Data Cubes](https://github.com/ottoKae/GRiTS-Resolver).<br>
+🌡️ **[S3-GRiTS](https://github.com/ottoKae/S3-GRiTS)** tracks land surface temperature by pass in [GRiTS Data Cubes](https://github.com/ottoKae/GRiTS_Data_Cubes_Agent).<br>
 🌍 Use Planetary Computer anonymously or sign in to [CDSE](DATA_ACCESS.md) for full products.<br>
 📦 Save swath pixels in Parquet and gridded passes in Zarr v3.<br>
 📈 Trace each mean to valid cells and source pixels.
