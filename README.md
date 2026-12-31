@@ -7,7 +7,7 @@
 <p align="center">
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&amp;logoColor=white" alt="Python 3.11+"></a>
   <a href="#quick-start"><img src="https://img.shields.io/badge/CLI-s3--grits-FE7402" alt="s3-grits CLI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-27864B" alt="MIT License"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GRiTS%20NC%201.0-226476" alt="GRiTS Noncommercial Software License 1.0"></a>
 </p>
 <p align="center">
   <a href="docs/slstr.md"><img src="https://img.shields.io/badge/Sentinel--3-SLSTR%20L2-042566" alt="Sentinel-3 SLSTR L2"></a>
@@ -142,7 +142,9 @@ After installation, a terminal agent can use `s3-grits` directly. This [inventor
 
 ## Documentation and citation
 
+**[GRiTS Noncommercial Software License 1.0](LICENSE)**　Starting with `0.1.0rc2`, project-owned code is free for noncommercial research, teaching and personal projects. **Commercial use and paid delivery are prohibited**, including paid client work by universities, internal business use and paid APIs. Earlier versions and third-party materials retain their original terms.
+
 [Workflow guide](docs/usage.md) · [Query fields](docs/queries.md) · [Issues](https://github.com/ottoKae/S3-GRiTS/issues)<br>
 [Observation fields and quality](docs/slstr.md) · [Validation and development](docs/validation.md) · [Security](SECURITY.md) · [Data access and attribution](DATA_ACCESS.md#attribution)
 
-The project’s own code is available under the [MIT License](LICENSE). Follow the [Copernicus data terms](DATA_ACCESS.md#attribution) for Sentinel observations and derived figures. Credit the data years, access provider and processing method.
+Follow the [Copernicus data terms](DATA_ACCESS.md#attribution) for Sentinel observations and derived figures. Credit the data years, access provider and processing method.

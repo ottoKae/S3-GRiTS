@@ -69,8 +69,10 @@ def check(label, expected, actual):
 
 def check_license(metadata, contents):
     headers = BytesHeaderParser().parsebytes(metadata)
-    if headers.get("License-Expression") != "MIT" or headers.get_all("License-File") != ["LICENSE"]:
-        raise SystemExit("Expected MIT and LICENSE in package metadata")
+    expression = headers.get("License-Expression")
+    files = headers.get_all("License-File")
+    if expression != "LicenseRef-GRiTS-Noncommercial-1.0" or files != ["LICENSE"]:
+        raise SystemExit("Expected the GRiTS noncommercial license and LICENSE in metadata")
     if contents.decode("utf-8").replace("\r\n", "\n") != (ROOT / "LICENSE").read_text(
         encoding="utf-8"
     ):
